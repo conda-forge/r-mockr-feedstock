@@ -1,0 +1,60 @@
+schema_version: 1
+
+context:
+  version: "0.2.2"
+
+package:
+  name: r-mockr
+  version: ${{ version }}
+
+source:
+  url:
+    - ${{ cran_mirror }}/src/contrib/mockr_${{ version }}.tar.gz
+    - ${{ cran_mirror }}/src/contrib/Archive/mockr/mockr_${{ version }}.tar.gz
+  sha256: 08199520c6590e19307b5e6cbfa79fbdbe0ea6ecb690957f31222d4bf8d3792d
+
+build:
+  number: 3
+  noarch: generic
+  script: ${{ R }} CMD INSTALL --build .
+
+requirements:
+  host:
+    - r-base
+    - r-rlang
+    - r-withr
+  run:
+    - r-base
+    - r-rlang
+    - r-withr
+
+tests:
+  - r:
+      libraries:
+        - mockr
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - r-testthat
+    script:
+      - Rscript -e "testthat::test_file('tests/testthat.R', stop_on_failure=TRUE)"
+
+about:
+  homepage: https://krlmlr.github.io/mockr/
+  license: MIT
+  summary: Drop-in replacement for testthat::with_mock()
+  description: |
+    Provides a means to mock a package function, i.e., temporarily substitute it for testing.
+    Designed as a drop-in replacement for the now deprecated 'testthat::with_mock()'
+    and 'testthat::local_mock()'.
+  license_file:
+    - ${{ PREFIX }}/lib/R/share/licenses/MIT
+  repository: https://github.com/krlmlr/mockr
+  documentation: https://krlmlr.github.io/mockr/
+
+extra:
+  recipe-maintainers:
+    - conda-forge/r
+    - matthewfeickert
