@@ -17,7 +17,6 @@ Provides a means to mock a package function, i.e., temporarily substitute it for
 Designed as a drop-in replacement for the now deprecated 'testthat::with_mock()'
 and 'testthat::local_mock()'.
 
-
 Current build status
 ====================
 
